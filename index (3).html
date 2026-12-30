@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سیاوش | خواننده و نوازنده</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(circle at 50% 30%,#2a2008,#000 65%) #000;color:#f7efd8;font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));perspective:1000px;overflow-x:hidden}
+.frame{position:relative;width:100%;max-width:400px;padding:2px;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px #000,0 0 45px #d4af3744;transition:transform .2s}
+.frame::before{content:"";position:absolute;inset:-50%;background:conic-gradient(#5c4510,#fff4bd,#b8860b,#3a2a06,#f5d76e,#5c4510);animation:spin 7s linear infinite}
+main{position:relative;border-radius:24px;background:linear-gradient(160deg,#1d1a12,#050505 40%,#000 70%,#171208);text-align:center;padding:145px 24px 135px;overflow:hidden}
+main::after{content:"";position:absolute;top:-20%;bottom:-20%;width:35%;left:-60%;background:linear-gradient(90deg,transparent,#fff3,transparent);transform:skewX(-20deg);animation:shine 5s ease-in-out infinite;pointer-events:none}
+.c{position:absolute;width:125px;height:125px;filter:drop-shadow(0 12px 8px #000) drop-shadow(0 0 10px #d4af3755);animation:float 5s ease-in-out infinite}
+.tr{top:12px;right:8px}.tl{top:12px;left:8px;animation-delay:-1.5s}.br{bottom:6px;right:8px;animation-delay:-3s}.bl{bottom:6px;left:8px;animation-delay:-4s}
+h1{font:400 82px/1.3 Lalezar,Tahoma,sans-serif;background:linear-gradient(100deg,#8a6914 20%,#fff6c8 45%,#d4af37 60%,#8a6914 85%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gold 6s linear infinite alternate}
+.role{font-size:17px;font-weight:600}
+.sub{color:#e0bd55;margin:6px 0 20px}
+.btn{display:block;width:100%;margin-top:11px;padding:13px;border-radius:40px;border:1px solid #d4af37;background:linear-gradient(#ffffff1c,#ffffff05 50%,transparent);color:#f7df92;font:600 16px Vazirmatn,Tahoma,sans-serif;text-decoration:none;cursor:pointer}
+.main{background:linear-gradient(#fff2b8,#e2bd4a 48%,#b88a18 52%,#f0d373);color:#000}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-9px) rotate(5deg)}}
+@keyframes shine{50%,100%{left:160%}}
+@keyframes gold{to{background-position:100% 0}}
+
+main::before{content:"";position:absolute;inset:10px;border:1px solid #d4af3766;border-radius:16px;pointer-events:none}
+#cover{position:fixed;inset:0;z-index:9;width:100%;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle,#231b07,#000 70%);color:#f7df92;font:600 17px Vazirmatn,Tahoma,sans-serif;transition:opacity 1s,visibility 1s}
+#cover.off{opacity:0;visibility:hidden}
+#cover b{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;font:400 44px Lalezar,Tahoma,sans-serif;border:2px solid #d4af37;box-shadow:0 0 0 9px #000,0 0 0 10px #d4af3766,0 0 50px #d4af3766;animation:pulse 2.4s ease-in-out infinite}
+.dust{position:fixed;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#ffe9a0;box-shadow:0 0 10px 2px #d4af37;pointer-events:none;animation:rise linear infinite}
+.eq{display:flex;justify-content:center;gap:4px;height:22px;align-items:flex-end;margin:0 0 8px;direction:ltr}
+.eq i{width:3px;height:4px;background:linear-gradient(#fff2b8,#b88a18);border-radius:2px}
+.playing .eq i{animation:eq .9s ease-in-out infinite alternate}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@keyframes rise{to{transform:translateY(-105vh);opacity:0}}
+@keyframes eq{to{height:22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<button id="cover"><b>سیاوش</b><span>برای ورود لمس کنید</span></button>
+<div class="frame" id="card"><main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff6c4"/><stop offset=".45" stop-color="#d4a62c"/><stop offset="1" stop-color="#4d3606"/></linearGradient>
+<radialGradient id="b" cx=".35" cy=".3" r=".8"><stop stop-color="#fff8d0"/><stop offset=".4" stop-color="#d9a930"/><stop offset="1" stop-color="#3d2a03"/></radialGradient>
+<linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#555"/><stop offset=".3" stop-color="#111"/><stop offset="1" stop-color="#000"/></linearGradient>
+</defs></svg>
+
+<svg class="c tr" viewBox="0 0 120 120" role="img" aria-label="گیتار"><g transform="rotate(40 60 60)">
+<rect x="55" y="6" width="10" height="55" fill="url(#k)" stroke="url(#g)"/><rect x="51" y="0" width="18" height="15" rx="4" fill="url(#g)"/>
+<path d="M60 48c-20 0-22 16-15 24-15 8-18 42 15 42s30-34 15-42c7-8 5-24-15-24z" fill="#3d2a03" transform="translate(4 4)"/>
+<path d="M60 48c-20 0-22 16-15 24-15 8-18 42 15 42s30-34 15-42c7-8 5-24-15-24z" fill="url(#b)"/>
+<circle cx="60" cy="78" r="10" fill="#070502" stroke="#fff0b0" stroke-width="2"/><rect x="50" y="98" width="20" height="5" fill="#1a1204"/>
+<path d="M57 12v88M60 12v88M63 12v88" stroke="#fffbe8" stroke-width=".6"/>
+<ellipse cx="46" cy="90" rx="4" ry="13" fill="#fff" opacity=".35"/></g></svg>
+
+<svg class="c tl" viewBox="0 0 120 120" role="img" aria-label="میکروفون"><g transform="rotate(-32 60 60)">
+<path d="M48 55h24l-7 58H55z" fill="url(#g)"/><path d="M53 60l5 50" stroke="#fff" stroke-width="3" opacity=".5"/>
+<circle cx="60" cy="35" r="28" fill="url(#b)"/>
+<path d="M36 22h48M32 33h56M35 45h50M45 12q-14 23 0 47M60 7v56M75 12q14 23 0 47" fill="none" stroke="#4d3606" stroke-width="1.5"/>
+<rect x="40" y="52" width="40" height="10" rx="5" fill="url(#k)" stroke="url(#g)" stroke-width="2"/>
+<ellipse cx="50" cy="22" rx="9" ry="6" fill="#fff" opacity=".65"/></g></svg>
+
+<svg class="c br" viewBox="0 0 120 120" role="img" aria-label="پیانو">
+<path d="M16 62V25C40 0 62 45 104 45v17z" fill="url(#k)" stroke="url(#g)" stroke-width="2"/>
+<path d="M10 62h100l-6 24H16z" fill="url(#g)"/><path d="M16 66h88l-3 12H19z" fill="#fffdf2"/>
+<path d="M29 66v12M41 66v12M53 66v12M65 66v12M77 66v12M89 66v12" stroke="#222"/>
+<path d="M27 66h5v7h-5zM39 66h5v7h-5zM63 66h5v7h-5zM75 66h5v7h-5zM87 66h5v7h-5z" fill="#000"/>
+<path d="M20 86h7l-2 26h-3zM93 86h7l-2 26h-3zM57 86h6v20h-6z" fill="url(#g)"/></svg>
+
+<svg class="c bl" viewBox="0 0 120 120" aria-hidden="true">
+<path d="M45 85V30l48-12v55" fill="none" stroke="url(#g)" stroke-width="9"/><path d="M45 42l48-12" stroke="url(#g)" stroke-width="9"/>
+<ellipse cx="32" cy="87" rx="17" ry="13" fill="url(#b)"/><ellipse cx="80" cy="75" rx="17" ry="13" fill="url(#b)"/></svg>
+
+<h1>سیاوش</h1>
+<p class="role">خواننده، نوازنده‌ی گیتار و پیانو</p>
+<p class="sub">اجرا در مجالس و کافه‌ها</p>
+<div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<a class="btn main" href="tel:+989911759791">تماس: <bdi dir="ltr">0991 175 9791</bdi></a>
+<a class="btn" href="https://wa.me/989911759791">پیام در واتساپ</a>
+<button class="btn" id="save">ذخیره در مخاطبین</button>
+<button class="btn" id="music" aria-pressed="false">پخش موسیقی گیتار</button>
+</main></div>
+<script>
+const $=id=>document.getElementById(id);
+$('save').onclick=()=>{
+  const v=['BEGIN:VCARD','VERSION:3.0','N:;سیاوش;;;','FN:سیاوش','TITLE:خواننده و نوازنده','TEL;TYPE=CELL:+989911759791','END:VCARD'].join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard;charset=utf-8'}));
+  a.download='siavash.vcf';document.body.appendChild(a);a.click();a.remove();
+};
+// guitar arpeggio synthesized in the browser (Karplus-Strong), no audio file needed
+let ctx,timer,out,i=0,next=0;const cache={};
+function pluck(f){
+  if(cache[f])return cache[f];
+  const r=ctx.sampleRate,n=Math.round(r/f),b=ctx.createBuffer(1,r*2.5,r),d=b.getChannelData(0);
+  for(let j=0;j<d.length;j++)d[j]=j<=n?Math.random()*2-1:(d[j-n]+d[j-n-1])*.4975;
+  for(let j=1;j<=n;j++)d[j]=(d[j]+d[j-1])/2;
+  return cache[f]=b;
+}
+const chords=[[110,164.8,220,261.6,329.6],[87.3,174.6,220,261.6,349.2],[130.8,196,261.6,329.6,392],[98,146.8,196,246.9,392]];
+const order=[0,1,2,3,4,3,2,1];
+function play(){
+  while(next<ctx.currentTime+.6){
+    const s=ctx.createBufferSource();
+    s.buffer=pluck(chords[(i>>3)%4][order[i%8]]);s.connect(out);s.start(next);
+    i++;next+=.36;
+  }
+}
+$('music').onclick=async ()=>{
+  if(timer){clearInterval(timer);timer=null;out.disconnect();label(false);return}
+  ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+  await ctx.resume();
+  out=ctx.createGain();out.gain.value=.22;out.connect(ctx.destination);
+  next=ctx.currentTime+.05;i=0;play();timer=setInterval(play,200);
+  label(true);
+};
+const card=$('card');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  card.onpointermove=e=>{const r=card.getBoundingClientRect();card.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*10}deg)`};
+  card.onpointerleave=card.onpointercancel=()=>card.style.transform='';
+}
+
+const label=(on)=>{$('music').textContent=on?'توقف موسیقی':'پخش موسیقی گیتار';$('music').setAttribute('aria-pressed',on);card.classList.toggle('playing',on)};
+$('cover').onclick=()=>{$('cover').classList.add('off');if(!timer)$('music').click()};
+document.querySelectorAll('.eq i').forEach((b,n)=>b.style.animationDelay=(-n*.23)+'s');
+for(let n=0;n<22;n++){const p=document.createElement('span');p.className='dust';p.style.cssText=`left:${Math.random()*100}%;animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*12}s`;document.body.appendChild(p)}
+</script>
+</body>
+</html>
